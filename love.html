@@ -1,0 +1,817 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#160b12">
+
+  <title>CSS do meu HTML</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #160b12;
+      --surface: #24131e;
+      --pink: #ed91ad;
+      --rose: #d96b8e;
+      --gold: #d8b58b;
+      --white: #fff4f6;
+      --muted: #c4aab5;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 40%, #572239 0%, transparent 65%),
+        var(--bg);
+      padding: 70px 20px;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "♡";
+      position: absolute;
+      color: rgba(237,145,173,.08);
+      font-size: 300px;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      top: -100px;
+      left: -90px;
+    }
+
+    .hero::after {
+      bottom: -140px;
+      right: -70px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      letter-spacing: 5px;
+      font-size: 11px;
+      text-transform: uppercase;
+      margin-bottom: 30px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(48px, 9vw, 100px);
+      line-height: 1.08;
+      font-weight: 500;
+    }
+
+    .hero h1 span {
+      display: block;
+      color: var(--pink);
+      font-style: italic;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 500px;
+      margin: 25px auto 35px;
+      line-height: 1.9;
+      font-size: 15px;
+    }
+
+    .primary-btn {
+      display: inline-block;
+      border: 1px solid var(--pink);
+      color: var(--white);
+      padding: 15px 30px;
+      border-radius: 50px;
+      background: transparent;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .primary-btn:hover {
+      background: var(--rose);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 35px #d96b8e40;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 25px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    /* GENERAL SECTIONS */
+
+    section.content-section {
+      padding: 110px 0;
+    }
+
+    .section-label {
+      text-transform: uppercase;
+      color: var(--gold);
+      letter-spacing: 4px;
+      font-size: 10px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(35px, 6vw, 55px);
+      font-weight: 500;
+      line-height: 1.2;
+      margin-bottom: 25px;
+    }
+
+    .section-title em {
+      color: var(--pink);
+    }
+
+    .section-description {
+      color: var(--muted);
+      line-height: 1.9;
+      max-width: 650px;
+      font-size: 14px;
+    }
+
+    /* LETTER */
+
+    .letter-section {
+      background: #1c1018;
+      text-align: center;
+    }
+
+    .letter {
+      max-width: 700px;
+      margin: 45px auto 0;
+      padding: 45px;
+      border: 1px solid #ffffff16;
+      border-radius: 4px;
+      background: linear-gradient(145deg, #2b1724, #20121c);
+      text-align: left;
+      position: relative;
+    }
+
+    .letter::before {
+      content: "❝";
+      font-family: Georgia, serif;
+      font-size: 75px;
+      color: var(--rose);
+      position: absolute;
+      top: 0;
+      left: 25px;
+      opacity: .7;
+    }
+
+    .letter h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--pink);
+      font-size: 26px;
+      margin-bottom: 25px;
+      margin-top: 15px;
+    }
+
+    .letter p {
+      color: #e7d4dc;
+      font-size: 14px;
+      line-height: 2.1;
+      margin-bottom: 18px;
+    }
+
+    .signature {
+      font-family: 'Playfair Display', serif;
+      color: var(--pink);
+      font-size: 24px;
+      font-style: italic;
+      margin-top: 30px;
+    }
+
+    /* NOTICED SECTION */
+
+    .noticed-section {
+      background: #160b12;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .noticed-heading {
+      max-width: 750px;
+      margin-bottom: 75px;
+    }
+
+    .noticed-heading h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.15;
+      font-weight: 500;
+    }
+
+    .noticed-heading h2 em {
+      color: var(--pink);
+    }
+
+    .noticed-heading p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+      margin-top: 25px;
+    }
+
+    .noticed-list {
+      max-width: 850px;
+      margin-left: auto;
+    }
+
+    .noticed-item {
+      display: grid;
+      grid-template-columns: 55px 1fr;
+      padding: 35px 0;
+      border-top: 1px solid #ffffff20;
+      position: relative;
+      gap: 15px;
+    }
+
+    .noticed-item:last-child {
+      border-bottom: 1px solid #ffffff20;
+    }
+
+    .noticed-number {
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 2px;
+      padding-top: 10px;
+    }
+
+    .noticed-item p {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(23px, 4vw, 34px);
+      line-height: 1.45;
+      max-width: 650px;
+      color: var(--white);
+    }
+
+    .noticed-note {
+      grid-column: 2;
+      color: var(--pink);
+      font-size: 12px;
+      font-style: italic;
+      margin-top: 5px;
+    }
+
+    .noticed-ending {
+      max-width: 600px;
+      margin: 100px auto 0;
+      text-align: center;
+    }
+
+    .noticed-ending span {
+      color: var(--pink);
+      font-size: 35px;
+    }
+
+    .noticed-ending p {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(25px, 4vw, 38px);
+      line-height: 1.6;
+      margin-top: 20px;
+    }
+
+    .noticed-ending em {
+      color: var(--pink);
+    }
+
+    /* CODE SECTION */
+
+    .code-section {
+      background: #1c1018;
+      text-align: center;
+    }
+
+    .code-window {
+      max-width: 650px;
+      margin: 40px auto 0;
+      background: #100b10;
+      border: 1px solid #ffffff17;
+      border-radius: 12px;
+      text-align: left;
+      overflow: hidden;
+      box-shadow: 0 20px 60px #00000030;
+    }
+
+    .window-header {
+      padding: 15px 20px;
+      border-bottom: 1px solid #ffffff12;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .dots {
+      display: inline-flex;
+      gap: 6px;
+      margin-right: 12px;
+    }
+
+    .dots i {
+      width: 8px;
+      height: 8px;
+      background: var(--rose);
+      border-radius: 50%;
+    }
+
+    pre {
+      padding: 30px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 2;
+      color: #e9c6d6;
+    }
+
+    .pink-code {
+      color: #f19bb8;
+    }
+
+    .gold-code {
+      color: #e7c38e;
+    }
+
+    /* REASONS */
+
+    .reasons-section {
+      text-align: center;
+    }
+
+    .reasons {
+      max-width: 650px;
+      margin: 40px auto;
+      display: grid;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .reason {
+      background: var(--surface);
+      border: 1px solid #ffffff10;
+      padding: 20px 24px;
+      border-radius: 8px;
+      color: #ead6df;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .reason span {
+      color: var(--pink);
+      margin-right: 12px;
+    }
+
+    /* FINAL */
+
+    .final-section {
+      text-align: center;
+      padding: 130px 20px !important;
+      background:
+        radial-gradient(ellipse at center, #572239 0%, transparent 70%),
+        var(--bg);
+    }
+
+    .final-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(40px, 8vw, 75px);
+      font-weight: 500;
+      line-height: 1.2;
+      margin-bottom: 25px;
+    }
+
+    .final-section h2 em {
+      color: var(--pink);
+    }
+
+    .final-message {
+      color: var(--muted);
+      line-height: 1.9;
+      max-width: 500px;
+      margin: 0 auto 35px;
+      font-size: 14px;
+    }
+
+    .hidden-message {
+      display: none;
+      max-width: 550px;
+      margin: 35px auto 0;
+      padding: 30px;
+      border: 1px solid #ed91ad55;
+      background: #2a1723;
+      border-radius: 12px;
+      animation: appear .8s ease;
+    }
+
+    .hidden-message p {
+      color: #f4dce5;
+      font-family: 'Playfair Display', serif;
+      font-size: 23px;
+      line-height: 1.7;
+    }
+
+    footer {
+      padding: 30px;
+      text-align: center;
+      color: #9d7f8d;
+      font-size: 11px;
+      letter-spacing: 1px;
+      border-top: 1px solid #ffffff10;
+      line-height: 1.8;
+    }
+
+    /* FLOATING HEARTS */
+
+    .heart {
+      position: fixed;
+      bottom: -30px;
+      pointer-events: none;
+      color: var(--pink);
+      animation: floatUp linear forwards;
+      z-index: 10;
+    }
+
+    @keyframes floatUp {
+      to {
+        transform: translateY(-110vh) rotate(40deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* SCROLL ANIMATION */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity .8s, transform .8s;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* MOBILE */
+
+    @media(max-width: 700px) {
+      .noticed-heading {
+        margin-bottom: 45px;
+      }
+
+      .noticed-item {
+        grid-template-columns: 35px 1fr;
+        padding: 27px 0;
+      }
+
+      .noticed-ending {
+        margin-top: 70px;
+      }
+
+      .letter {
+        padding: 35px 25px;
+      }
+
+      pre {
+        font-size: 11px;
+        padding: 20px;
+      }
+
+      section.content-section {
+        padding: 80px 0;
+      }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO -->
+
+  <header class="hero" id="inicio">
+
+    <div class="container">
+
+      <h1>
+        <span>Olá, CSS do meu HTML.</span>
+      </h1>
+
+      <p>
+        Sabe, existem pessoas que tornam os nossos dias mais bonitos.
+        E depois existe tu, que consegues dar estilo a tudo
+        aquilo que antes parecia apenas código.
+      </p>
+
+      <button class="primary-btn" onclick="openLove()">
+        Tenho algo mais para te dizer ♡
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <!-- 01 - CARTA DE AMOR -->
+
+  <section class="content-section letter-section" id="carta">
+
+    <div class="container reveal">
+
+      <h2 class="section-title">
+        Ouve bem, <em>meu amor.</em>
+      </h2>
+
+      <div class="letter">
+
+        <h3>Minha querida Mariana,</h3>
+
+        <p>
+          Quero que saibas que não amo apenas os teus sorrisos
+          ou os nossos momentos bonitos e gostosos. Amo também os teus defeitos, as tuas manias, a tua maneira única de ser,
+          os teus pequenos gestos, até porque sou sempre bem detalhista.
+        </p>
+
+        <p>
+          É um enorme prazer para mim fazer-te feliz e roubar sempre um sorriso desse teu rosto angelical.
+        </p>
+
+        <p>
+            Que és a minha lutadora favorita isso tu e todos já sabem, mas quero que saibas também que não precisas de ser forte o tempo inteiro. Também mereces colo, cuidado,
+          compreensão e alguém que te faça sentir compreendida. Obrigado por seres a minha parceira. Por partilhares comigo esta caminhada e por me permitires conhecer tantos lados bonitos de ti.
+        </p>
+
+        <p>
+          Não quero apenas estar presente nos teus dias bons.
+          Quero ser alguém com quem possas contar nos dias
+          difíceis também.
+        </p>
+
+        <div class="signature">
+          Minha esquentadinhaaaaaaaa
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- 03 - O NOSSO ALGORITMO -->
+
+  <section class="content-section code-section">
+
+    <div class="container reveal">
+
+      <h2 class="section-title">
+        E na forma de código<em>meu amor.</em>
+      </h2>
+
+      <div class="code-window">
+
+        <div class="window-header">
+          <span class="dots">
+            <i></i>
+            <i></i>
+            <i></i>
+          </span>
+
+          mariana.ts
+        </div>
+
+        <pre><span class="pink-code">const</span> meuAmor = {
+  nome: <span class="gold-code">"Mariana Andrade"</span>,
+  apelido: <span class="gold-code">"CSS do meu HTML"</span>,
+
+  papel: [
+    <span class="gold-code">"Meu amor"</span>
+    <span class="gold-code">"Minha lutadora favorita"</span>,
+    <span class="gold-code">"Minha parceira"</span>,
+    <span class="gold-code">"Minha companheira"</span>
+    <span class="gold-code">"Minha gostosona"</span>
+    <span class="gold-code">"Minha esquentadinha"</span>
+  ],
+
+  importancia: Infinity,
+
+  <span class="pink-code">escolher</span>() {
+    <span class="pink-code">return</span> "Tu, todos os dias.";
+  }
+};
+
+<span class="pink-code">while</span> (true) {
+  continuarAmando(meuAmor);
+}</pre>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- 05 - DECLARAÇÃO FINAL -->
+
+  <section class="content-section final-section">
+
+    <div class="container">
+
+      <div class="section-label">
+        E para terminar...
+      </div>
+
+      <h2>
+        Tu és a minha<br>
+        <em>poesia favorita.</em>
+      </h2>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    UM BOCADINHO DE JAVASCRIPT
+    E MUITO CARINHO PARA MARIANA ANDRADE. ♡
+
+    <br><br>
+
+    © 2026 — Emanuel
+
+  </footer>
+
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    // Navegar até à carta
+
+    function openLove() {
+
+      document.getElementById('carta').scrollIntoView({
+        behavior: 'smooth'
+      });
+
+      createHearts(15);
+
+    }
+
+
+    // Revelar mensagem secreta
+
+    function revealMessage() {
+
+      const message = document.getElementById('secret');
+
+      message.style.display = 'block';
+
+      createHearts(35);
+
+      message.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+      });
+
+    }
+
+
+    // Criar corações animados
+
+    function createHearts(quantity = 5) {
+
+      for (let i = 0; i < quantity; i++) {
+
+        const heart = document.createElement('div');
+
+        heart.className = 'heart';
+
+        heart.innerHTML = Math.random() > 0.5 ? '♡' : '♥';
+
+        heart.style.left = Math.random() * 100 + 'vw';
+
+        heart.style.fontSize =
+          (15 + Math.random() * 25) + 'px';
+
+        heart.style.animationDuration =
+          (4 + Math.random() * 4) + 's';
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 8000);
+
+      }
+
+    }
+
+
+    // Animações ao entrar nas secções
+
+    const observer = new IntersectionObserver((entries) => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add('visible');
+
+          observer.unobserve(entry.target);
+
+        }
+
+      });
+
+    }, {
+      threshold: 0.15
+    });
+
+
+    document.querySelectorAll('.reveal').forEach(element => {
+
+      observer.observe(element);
+
+    });
+
+
+    // Pequenos corações ocasionais
+
+    if (!window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches) {
+
+      setInterval(() => {
+
+        if (Math.random() > 0.5) {
+          createHearts(1);
+        }
+
+      }, 2500);
+
+    }
+
+  </script>
+
+</body>
+</html>
